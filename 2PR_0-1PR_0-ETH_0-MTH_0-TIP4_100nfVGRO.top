@@ -1,0 +1,73 @@
+;
+;   File 2PR_0-1PR_0-ETH_0-MTH_0-TIP4_100nfVGRO.top  was generated
+;   By user: hirano (1028)
+;   On host:bluestar3 
+;   At date:Fri. May  5 17:26:11 2026 
+;
+;   This is a standalone topology file
+;
+;   Created by:
+;   ParmEd:       , VERSION0+unknown 
+;   Executable:   
+;   Library dir:  /home/apps.el9/gromacs-2024.5/x86_64.gcc11/share/gromacs/top
+;   Command line:
+;     
+;
+
+[ defaults ]
+; nbfunc        comb-rule       gen-pairs       fudgeLJ fudgeQQ
+1               2               yes             1            1           
+
+[ atomtypes ]
+; name    at.num    mass    charge ptype  sigma      epsilon
+OW             8  16.000000  0.00000000  A     0.31643493       0.680946
+HW             1   1.008000  0.00000000  A              0              0
+EP             0   0.000000  0.00000000  A              0              0
+
+
+[ moleculetype ]
+; Name            nrexcl
+WAT          3
+
+[ atoms ]
+;   nr       type  resnr residue  atom   cgnr    charge       mass  typeB    chargeB      massB
+; residue    1 WAT rtp WAT q 0.0
+    1         OW      1    WAT      O      1 0.00000000  16.000000   ; qtot 0.000000
+    2         HW      1    WAT     H1      2 0.52422000   1.008000   ; qtot 0.524220
+    3         HW      1    WAT     H2      3 0.52422000   1.008000   ; qtot 1.048440
+    4         EP      1    WAT    EPW      4 -1.04844000   0.000000   ; qtot 0.000000
+
+#ifdef FLEXIBLE
+
+[ bonds ]
+;    ai     aj funct         c0         c1         c2         c3
+      2      3     1   0.15136 462750.400000
+      1      2     1   0.09572 462750.400000
+      1      3     1   0.09572 462750.400000
+
+
+#else
+
+[ settles ]
+; i     funct   doh     dhh
+1     1   0.09572000   0.15136000
+
+#endif
+
+[ virtual_sites3 ]
+; Site  from                   funct
+4     1    2    3    1      0.106641  0.106641
+
+[ exclusions ]
+1  2  3  4
+2  1  3  4
+3  1  2  4
+4  1  2  3
+
+[ system ]
+; Name
+Generic title
+
+[ molecules ]
+; Compound       #mols
+WAT              20000
